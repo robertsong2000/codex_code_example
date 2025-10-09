@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>番茄钟专注助手</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">番茄钟专注助手</h1>
+        <p class="app__subtitle">规划专注节奏，提高一次又一次的产出质量</p>
+      </header>
+
+      <section class="timer-card">
+        <div class="timer-card__settings">
+          <label class="field">
+            <span class="field__label">工作时长 (分钟)</span>
+            <input id="work-duration" class="field__input" type="number" min="5" max="60" value="25" />
+          </label>
+          <label class="field">
+            <span class="field__label">短休息 (分钟)</span>
+            <input id="short-break" class="field__input" type="number" min="1" max="20" value="5" />
+          </label>
+          <label class="field">
+            <span class="field__label">长休息 (分钟)</span>
+            <input id="long-break" class="field__input" type="number" min="5" max="40" value="15" />
+          </label>
+          <label class="field">
+            <span class="field__label">长休前番茄数</span>
+            <input id="cycles-before-long" class="field__input" type="number" min="2" max="8" value="4" />
+          </label>
+        </div>
+
+        <div class="timer-card__display">
+          <div class="status" id="phase-label">准备中</div>
+          <div class="countdown" id="countdown">25:00</div>
+          <div class="progress">
+            <div class="progress__bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="timer-card__controls">
+          <button id="start-btn" class="btn btn--primary">开始</button>
+          <button id="pause-btn" class="btn btn--ghost" disabled>暂停</button>
+          <button id="reset-btn" class="btn btn--ghost">重置</button>
+        </div>
+
+        <footer class="timer-card__footer">
+          <div class="stats">
+            <div class="stats__item">
+              <span class="stats__label">今日番茄</span>
+              <span class="stats__value" id="pomodoro-count">0</span>
+            </div>
+            <div class="stats__item">
+              <span class="stats__label">当前循环</span>
+              <span class="stats__value" id="cycle-info">0 / 4</span>
+            </div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="auto-continue" checked />
+            <span>自动进入下一阶段</span>
+          </label>
+        </footer>
+      </section>
+
+      <section class="tips">
+        <h2>番茄工作法小贴士</h2>
+        <ul>
+          <li>专注 25 分钟，记录完成内容，短暂休息再出发。</li>
+          <li>四个番茄后安排一次长休息，保持大脑高效工作。</li>
+          <li>任务过多时，把目标拆分到一个个番茄中依次完成。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

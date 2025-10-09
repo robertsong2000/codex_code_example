@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSV 数据分析器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>CSV 数据分析器</h1>
+        <p class="subtitle">上传 CSV 文件，快速浏览、筛选并导出结果</p>
+      </header>
+
+      <section class="card">
+        <div class="upload">
+          <label for="csv-input" class="file-label">
+            <span>选择 CSV 文件</span>
+            <input type="file" id="csv-input" accept=".csv" />
+          </label>
+          <button id="clear-button" type="button" class="ghost" disabled>清除数据</button>
+        </div>
+        <p id="file-info" class="file-info">尚未导入数据</p>
+      </section>
+
+      <section class="card" id="controls" hidden>
+        <h2>数据筛选与排序</h2>
+        <div class="control-grid">
+          <div class="control-block">
+            <label for="filter-column">筛选列</label>
+            <select id="filter-column"></select>
+          </div>
+          <div class="control-block" id="filter-values"></div>
+          <div class="control-block">
+            <label for="sort-column">排序列</label>
+            <select id="sort-column"></select>
+          </div>
+          <div class="control-block">
+            <label for="sort-order">排序方式</label>
+            <select id="sort-order">
+              <option value="asc">升序</option>
+              <option value="desc">降序</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-actions">
+          <button id="apply-filters" type="button" class="primary">应用</button>
+          <button id="reset-filters" type="button" class="ghost">重置</button>
+          <button id="export-button" type="button" class="secondary">导出结果 CSV</button>
+        </div>
+      </section>
+
+      <section class="card" id="stats" hidden>
+        <h2>列统计</h2>
+        <div id="stats-container" class="stats-container"></div>
+      </section>
+
+      <section class="card" id="data" hidden>
+        <div class="table-container">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="messages" hidden>
+        <h2>提示</h2>
+        <div id="message-content"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

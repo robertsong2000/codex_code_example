@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>旋转方框小球重力模拟</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              night: '#0f172a',
+              surface: '#111c2f',
+              accent: '#38bdf8',
+              panel: '#1f2a44',
+              glow: '#60a5fa',
+            },
+            boxShadow: {
+              glow: '0 0 20px rgba(96,165,250,0.45)',
+              frame: '0 0 35px rgba(56,189,248,0.4)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        overscroll-behavior: none;
+      }
+
+      canvas {
+        image-rendering: crisp-edges;
+      }
+
+      .control-range::-webkit-slider-thumb {
+        background: #38bdf8;
+      }
+
+      .control-range::-moz-range-thumb {
+        background: #38bdf8;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100">
+    <div class="flex flex-col lg:flex-row gap-8 max-w-7xl mx-auto px-6 py-10">
+      <section class="flex-1 bg-surface/70 backdrop-blur rounded-3xl shadow-xl border border-slate-800/60">
+        <header class="flex items-center justify-between px-6 pt-6">
+          <h1 class="text-2xl font-semibold tracking-tight">旋转方框内小球重力运动模拟</h1>
+          <button id="fullscreenBtn" class="px-4 py-2 rounded-xl bg-accent/20 text-accent border border-accent/40 hover:bg-accent/30 transition">
+            全屏
+          </button>
+        </header>
+        <div class="p-6">
+          <div class="relative">
+            <canvas id="simulationCanvas" class="w-full max-w-xl mx-auto rounded-3xl border border-slate-700/70 shadow-frame" width="620" height="620"></canvas>
+            <div class="absolute inset-0 pointer-events-none rounded-3xl shadow-glow"></div>
+          </div>
+          <p class="mt-4 text-sm text-slate-400 text-center">
+            点击方框内部空白区域可新增随机颜色小球，参数可实时调节。
+          </p>
+        </div>
+      </section>
+
+      <aside class="w-full lg:w-96 bg-panel/80 backdrop-blur rounded-3xl border border-slate-800/70 shadow-xl p-6 space-y-6">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-100">模拟参数</h2>
+          <p class="text-xs text-slate-400 mt-1">
+            所有控制实时生效：调节旋转速度、重力、碰撞弹性与小球数量，探索不同的物理情景。
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="rotationSpeed" class="text-sm text-slate-300">方框旋转速度 (°/帧)</label>
+              <span id="rotationValue" class="text-xs text-slate-400">4</span>
+            </div>
+            <input id="rotationSpeed" type="range" min="0" max="10" step="0.1" value="4" class="mt-2 w-full control-range">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="gravity" class="text-sm text-slate-300">重力加速度 (px/帧²)</label>
+              <span id="gravityValue" class="text-xs text-slate-400">0.2</span>
+            </div>
+            <input id="gravity" type="range" min="0" max="0.5" step="0.01" value="0.2" class="mt-2 w-full control-range">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="restitution" class="text-sm text-slate-300">碰撞弹性系数</label>
+              <span id="restitutionValue" class="text-xs text-slate-400">0.8</span>
+            </div>
+            <input id="restitution" type="range" min="0.3" max="1" step="0.02" value="0.8" class="mt-2 w-full control-range">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="ballCount" class="text-sm text-slate-300">小球数量</label>
+              <span id="countValue" class="text-xs text-slate-400">4</span>
+            </div>
+            <input id="ballCount" type="range" min="1" max="8" step="1" value="4" class="mt-2 w-full control-range">
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-semibold text-slate-200">当前状态</h3>
+          <ul class="text-xs text-slate-400 space-y-1">
+            <li>帧率目标：60 FPS，使用 Canvas API 实时渲染。</li>
+            <li>碰撞响应使用弹性系数计算法，模拟能量损失。</li>
+            <li>拖影效果通过在每帧绘制半透明遮罩实现。</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('simulationCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const rotationSpeedControl = document.getElementById('rotationSpeed');
+      const gravityControl = document.getElementById('gravity');
+      const restitutionControl = document.getElementById('restitution');
+      const ballCountControl = document.getElementById('ballCount');
+
+      const rotationValueLabel = document.getElementById('rotationValue');
+      const gravityValueLabel = document.getElementById('gravityValue');
+      const restitutionValueLabel = document.getElementById('restitutionValue');
+      const countValueLabel = document.getElementById('countValue');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      const CANVAS_SIZE = Math.min(canvas.width, canvas.height);
+      const BOX_SIZE = 420;
+      const BOX_HALF = BOX_SIZE / 2;
+      const BALL_RADIUS_RANGE = [10, 15];
+
+      const dt60 = 1000 / 60;
+
+      const palette = ['#38bdf8', '#f97316', '#fbbf24', '#a855f7', '#22d3ee', '#f472b6', '#4ade80'];
+
+      class Ball {
+        constructor(position, velocity, radius, color) {
+          this.position = position;
+          this.velocity = velocity;
+          this.radius = radius;
+          this.color = color;
+          this.lastCollision = 0;
+        }
+
+        update(dtFactor, gravity) {
+          // 速度更新：v = v + g * Δt。这里使用 dtFactor 将真实帧间隔
+          // 正规化为以 60FPS 为基准的时间步长，gravity 单位为 px/frame²。
+          this.velocity.y += gravity * dtFactor;
+          // 位置更新：p = p + v * Δt。
+          this.position.x += this.velocity.x * dtFactor;
+          this.position.y += this.velocity.y * dtFactor;
+        }
+
+        draw(context, angle) {
+          context.save();
+          context.translate(this.position.x, this.position.y);
+
+          const timeSinceCollision = performance.now() - this.lastCollision;
+          const shakeProgress = Math.max(0, 1 - timeSinceCollision / 150);
+          const scale = 1 + 0.25 * shakeProgress;
+
+          context.scale(scale, scale);
+          context.beginPath();
+          context.fillStyle = this.color;
+          context.shadowBlur = 12;
+          context.shadowColor = this.color + '99';
+          context.arc(0, 0, this.radius, 0, Math.PI * 2);
+          context.fill();
+          context.closePath();
+          context.restore();
+        }
+      }
+
+      class Box {
+        constructor(size) {
+          this.size = size;
+          this.center = { x: canvas.width / 2, y: canvas.height / 2 };
+        }
+
+        draw(context, angle) {
+          context.save();
+          context.translate(this.center.x, this.center.y);
+          context.rotate(angle);
+          context.strokeStyle = 'rgba(96,165,250,0.9)';
+          context.lineWidth = 4;
+          context.shadowBlur = 30;
+          context.shadowColor = 'rgba(56,189,248,0.45)';
+          context.strokeRect(-this.size / 2, -this.size / 2, this.size, this.size);
+          context.restore();
+        }
+
+        resolveCollision(ball, angle, restitution) {
+          // 将世界坐标系的球心与速度旋转到方框自身坐标系：
+          // 方框顺时针旋转 angle，因此需要逆旋转（旋转 -angle）
+          // 以便在方框坐标系内像处理静止方框一样检测碰撞。
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+
+          const dx = ball.position.x - this.center.x;
+          const dy = ball.position.y - this.center.y;
+
+          // 坐标旋转矩阵：
+          // [x']   [ cosθ  sinθ][x]
+          // [y'] = [-sinθ  cosθ][y]
+          const localX = cos * dx + sin * dy;
+          const localY = -sin * dx + cos * dy;
+
+          // 同理对速度进行旋转，从而在局部坐标系内进行反弹计算。
+          const localVx = cos * ball.velocity.x + sin * ball.velocity.y;
+          const localVy = -sin * ball.velocity.x + cos * ball.velocity.y;
+
+          let collided = false;
+
+          let newLocalX = localX;
+          let newLocalY = localY;
+          let newLocalVx = localVx;
+          let newLocalVy = localVy;
+
+          const boundary = this.size / 2 - ball.radius;
+
+          if (localX > boundary) {
+            // 与右边界碰撞：将位置钳制到边界，并将法向速度分量取反后乘以弹性系数
+            // 实现公式：v_after = -e * v_before，其中 e 为 restitution。
+            newLocalX = boundary;
+            newLocalVx = -localVx * restitution;
+            collided = true;
+          }
+          if (localX < -boundary) {
+            newLocalX = -boundary;
+            newLocalVx = -localVx * restitution;
+            collided = true;
+          }
+          if (localY > boundary) {
+            newLocalY = boundary;
+            newLocalVy = -localVy * restitution;
+            collided = true;
+          }
+          if (localY < -boundary) {
+            newLocalY = -boundary;
+            newLocalVy = -localVy * restitution;
+            collided = true;
+          }
+
+          if (!collided) {
+            return;
+          }
+
+          // 将局部坐标系中的矫正位置、速度重新旋转回世界坐标系，
+          // 使得渲染与下一步积分继续在世界坐标中进行。
+          const worldX = cos * newLocalX - sin * newLocalY + this.center.x;
+          const worldY = sin * newLocalX + cos * newLocalY + this.center.y;
+
+          const worldVx = cos * newLocalVx - sin * newLocalVy;
+          const worldVy = sin * newLocalVx + cos * newLocalVy;
+
+          ball.position.x = worldX;
+          ball.position.y = worldY;
+          ball.velocity.x = worldVx;
+          ball.velocity.y = worldVy;
+          // 记录最近一次碰撞时间以驱动缩放动画反馈。
+          ball.lastCollision = performance.now();
+        }
+      }
+
+      class PhysicsEngine {
+        constructor(box) {
+          this.box = box;
+          this.balls = [];
+          this.rotationSpeed = (Number(rotationSpeedControl.value) * Math.PI) / 180;
+          this.gravity = Number(gravityControl.value);
+          this.restitution = Number(restitutionControl.value);
+          this.angle = 0;
+        }
+
+        setBallCount(count) {
+          const delta = count - this.balls.length;
+          if (delta > 0) {
+            for (let i = 0; i < delta; i++) {
+              this.balls.push(this.createRandomBall());
+            }
+          } else if (delta < 0) {
+            this.balls.length = count;
+          }
+        }
+
+        createRandomBall(position, radius) {
+          const ballRadius = radius || randomRange(...BALL_RADIUS_RANGE);
+          const color = palette[Math.floor(Math.random() * palette.length)];
+          const pos = position || this.randomPosition(ballRadius);
+          const velocity = {
+            x: randomRange(-2, 2),
+            y: randomRange(-1, 1),
+          };
+          return new Ball(pos, velocity, ballRadius, color);
+        }
+
+        randomPosition(radius) {
+          const margin = BOX_HALF - radius - 4;
+          const u = Math.random() * (margin * 2) - margin;
+          const v = Math.random() * (margin * 2) - margin;
+
+          const cos = Math.cos(-this.angle);
+          const sin = Math.sin(-this.angle);
+          const worldX = cos * u - sin * v + this.box.center.x;
+          const worldY = sin * u + cos * v + this.box.center.y;
+          return { x: worldX, y: worldY };
+        }
+
+        update(dt) {
+          const dtFactor = dt / dt60;
+
+          const targetRotation = (Number(rotationSpeedControl.value) * Math.PI) / 180;
+          this.rotationSpeed = targetRotation;
+
+          this.gravity = Number(gravityControl.value);
+          this.restitution = Number(restitutionControl.value);
+
+          this.angle += this.rotationSpeed * dtFactor;
+
+          for (const ball of this.balls) {
+            ball.update(dtFactor, this.gravity);
+            // 每帧积分后执行碰撞检测与响应，保证小球始终被夹在旋转方框内。
+            this.box.resolveCollision(ball, this.angle, this.restitution);
+          }
+        }
+
+        draw(context) {
+          context.fillStyle = 'rgba(15,23,42,0.25)';
+          context.fillRect(0, 0, canvas.width, canvas.height);
+
+          this.box.draw(context, this.angle);
+
+          for (const ball of this.balls) {
+            ball.draw(context, this.angle);
+          }
+        }
+      }
+
+      function randomRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const box = new Box(BOX_SIZE);
+      const engine = new PhysicsEngine(box);
+      engine.setBallCount(Number(ballCountControl.value));
+
+      rotationValueLabel.textContent = rotationSpeedControl.value;
+      gravityValueLabel.textContent = gravityControl.value;
+      restitutionValueLabel.textContent = restitutionControl.value;
+      countValueLabel.textContent = ballCountControl.value;
+
+      function updateSliderLabels() {
+        rotationValueLabel.textContent = rotationSpeedControl.value;
+        gravityValueLabel.textContent = gravityControl.value;
+        restitutionValueLabel.textContent = Number(restitutionControl.value).toFixed(2);
+        countValueLabel.textContent = ballCountControl.value;
+      }
+
+      ballCountControl.addEventListener('input', () => {
+        engine.setBallCount(Number(ballCountControl.value));
+        updateSliderLabels();
+      });
+
+      rotationSpeedControl.addEventListener('input', updateSliderLabels);
+      gravityControl.addEventListener('input', updateSliderLabels);
+      restitutionControl.addEventListener('input', updateSliderLabels);
+
+      canvas.addEventListener('click', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const radius = randomRange(...BALL_RADIUS_RANGE);
+
+        const cos = Math.cos(engine.angle);
+        const sin = Math.sin(engine.angle);
+        const dx = x - box.center.x;
+        const dy = y - box.center.y;
+        const localX = cos * dx + sin * dy;
+        const localY = -sin * dx + cos * dy;
+
+        if (Math.abs(localX) > BOX_HALF - radius || Math.abs(localY) > BOX_HALF - radius) {
+          return;
+        }
+
+        const newBall = engine.createRandomBall({ x, y }, radius);
+        engine.balls.push(newBall);
+        ballCountControl.value = engine.balls.length;
+        updateSliderLabels();
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+          fullscreenBtn.textContent = '退出全屏';
+        } else {
+          document.exitFullscreen();
+          fullscreenBtn.textContent = '全屏';
+        }
+      });
+
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = now - lastTime;
+        lastTime = now;
+        engine.update(dt);
+        engine.draw(ctx);
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame((time) => {
+        lastTime = time;
+        engine.draw(ctx);
+        animate(time);
+      });
+
+      document.addEventListener('keyup', (event) => {
+        if (event.code === 'Space') {
+          if (Number(rotationSpeedControl.value) !== 0) {
+            rotationSpeedControl.dataset.lastValue = rotationSpeedControl.value;
+            rotationSpeedControl.value = '0';
+          } else {
+            rotationSpeedControl.value = rotationSpeedControl.dataset.lastValue || '4';
+          }
+          updateSliderLabels();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const rect = canvas.getBoundingClientRect();
+        const shortest = Math.min(window.innerWidth, window.innerHeight) - 120;
+        const size = Math.max(360, Math.min(620, shortest));
+        canvas.style.width = size + 'px';
+        canvas.style.height = size + 'px';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# 通用忽略规则
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node / 前端
+node_modules/
+dist/
+build/
+
+# C 构建产物
+memory-pool/pool_test
+*.o
+*.out
+
+# 虚拟环境
+venv/
+.venv/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
