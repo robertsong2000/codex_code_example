@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <a href="../">← 返回</a>
+        <p class="kicker">Itinerary Studio</p>
+        <h1>Travel Planner</h1>
+        <p>选择旅行城市，快速查看每日节奏、预算拆分和重点体验。</p>
+      </header>
+
+      <section class="controls">
+        <button class="active" data-city="kyoto">京都</button>
+        <button data-city="lisbon">里斯本</button>
+        <button data-city="seoul">首尔</button>
+      </section>
+
+      <section class="grid">
+        <article class="poster" id="poster"></article>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="kicker">Schedule</p>
+              <h2 id="city-title">京都</h2>
+            </div>
+            <span id="trip-days">4 天</span>
+          </div>
+          <div id="days" class="days"></div>
+        </article>
+        <article class="panel budget">
+          <p class="kicker">Budget</p>
+          <strong id="budget-total">¥0</strong>
+          <div id="budget-bars"></div>
+        </article>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

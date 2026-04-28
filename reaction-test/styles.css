@@ -1,0 +1,122 @@
+:root {
+  --ink: #10151b;
+  --muted: #66717c;
+  --bg: #edf1f4;
+  --wait: #d7dde5;
+  --ready: #35a66b;
+  --early: #c8443a;
+  --line: #10151b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(960px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 34px 0 48px;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+header {
+  min-height: 210px;
+  display: grid;
+  align-content: end;
+}
+
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(52px, 10vw, 110px);
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.arena {
+  min-height: 380px;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.arena p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.arena strong {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(54px, 10vw, 120px);
+  line-height: 0.9;
+}
+
+.arena.waiting {
+  background: var(--wait);
+}
+
+.arena.armed {
+  background: #202832;
+  color: white;
+}
+
+.arena.ready {
+  background: var(--ready);
+  color: white;
+  transform: scale(1.01);
+}
+
+.arena.early {
+  background: var(--early);
+  color: white;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.stats button,
+.stats span {
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 10px 13px;
+}
+
+.stats button {
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+}

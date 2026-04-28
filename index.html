@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>前端应用实验室</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">codex_code_example</p>
+          <h1>前端应用实验室</h1>
+          <p class="intro">
+            一个轻量作品集入口，收纳数据工具、工作流界面、小游戏和可视化实验。所有项目都是原生 HTML/CSS/JS，可直接打开。
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="应用统计">
+          <span>25</span>
+          <p>可运行示例</p>
+        </div>
+      </section>
+
+      <section class="lab-controls" aria-label="应用筛选">
+        <label class="search-box">
+          <span>搜索</span>
+          <input id="app-search" type="search" placeholder="输入名称、类型或关键词" />
+        </label>
+        <div class="filter-tabs" id="filter-tabs" aria-label="分类筛选">
+          <button class="active" data-category="all">全部</button>
+          <button data-category="tool">工具</button>
+          <button data-category="data">数据</button>
+          <button data-category="game">小游戏</button>
+          <button data-category="life">生活</button>
+          <button data-category="design">设计</button>
+          <button data-category="visual">可视化</button>
+        </div>
+      </section>
+
+      <section class="recent-panel" id="recent-panel" hidden>
+        <div class="section-head">
+          <p class="eyebrow">recently opened</p>
+          <h2>最近访问</h2>
+        </div>
+        <div class="recent-list" id="recent-list"></div>
+      </section>
+
+      <div class="section-head catalog-head">
+        <p class="eyebrow">catalog</p>
+        <h2>应用目录 <span id="visible-count">25</span></h2>
+      </div>
+
+      <section class="showcase" aria-label="应用列表">
+        <article class="app-card featured" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag">新增</span>
+            <span class="meta">SaaS Dashboard</span>
+          </div>
+          <h2>Dashboard Lab</h2>
+          <p>运营数据仪表盘，包含 KPI、趋势图、渠道排行和活动列表。</p>
+          <a href="dashboard-lab/">打开应用</a>
+        </article>
+
+        <article class="app-card" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag warm">新增</span>
+            <span class="meta">Workflow</span>
+          </div>
+          <h2>Kanban Flow</h2>
+          <p>支持拖拽、搜索、优先级筛选和本地状态的任务看板。</p>
+          <a href="kanban-flow/">打开应用</a>
+        </article>
+
+        <article class="app-card" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag green">新增</span>
+            <span class="meta">Finance</span>
+          </div>
+          <h2>Finance Calculator</h2>
+          <p>个人预算模拟器，实时计算储蓄率、年度预测和支出结构。</p>
+          <a href="finance-calculator/">打开应用</a>
+        </article>
+
+        <article class="app-card" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag">新增</span>
+            <span class="meta">Travel</span>
+          </div>
+          <h2>Travel Planner</h2>
+          <p>旅行日程规划器，按城市切换每日安排和预算拆分。</p>
+          <a href="travel-planner/">打开应用</a>
+        </article>
+
+        <article class="app-card" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag warm">新增</span>
+            <span class="meta">Kitchen</span>
+          </div>
+          <h2>Recipe Studio</h2>
+          <p>按食材、耗时和风格筛选今日可做的菜谱卡片。</p>
+          <a href="recipe-studio/">打开应用</a>
+        </article>
+
+        <article class="app-card" data-category="misc" data-keywords="">
+          <div class="card-top">
+            <span class="tag green">新增</span>
+            <span class="meta">Design Tool</span>
+          </div>
+          <h2>Color System</h2>
+          <p>输入基础色，生成色阶、按钮预览和可复制色值。</p>
+          <a href="color-system/">打开应用</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Memory Match</h2>
+          <p>4x4 记忆翻牌配对小游戏。</p>
+          <a href="memory-match/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Reaction Test</h2>
+          <p>等待绿色信号后点击，测试反应速度。</p>
+          <a href="reaction-test/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Sliding Puzzle</h2>
+          <p>3x3 数字滑块拼图。</p>
+          <a href="sliding-puzzle/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Mood Journal</h2>
+          <p>情绪日记卡片记录器。</p>
+          <a href="mood-journal/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Habit Rings</h2>
+          <p>三个进度环展示日常习惯完成度。</p>
+          <a href="habit-rings/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Pixel Art Board</h2>
+          <p>16x16 像素画板。</p>
+          <a href="pixel-art-board/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Typing Trainer</h2>
+          <p>打字速度与准确率练习。</p>
+          <a href="typing-trainer/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Quote Machine</h2>
+          <p>随机短句海报生成器。</p>
+          <a href="quote-machine/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Ambient Mixer</h2>
+          <p>用滑杆组合视觉音景。</p>
+          <a href="ambient-mixer/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Weather Station</h2>
+          <p>城市天气控制台界面。</p>
+          <a href="weather-station/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Timeline Maker</h2>
+          <p>项目时间线生成器。</p>
+          <a href="timeline-maker/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Invoice Preview</h2>
+          <p>简洁发票预览与打印页面。</p>
+          <a href="invoice-preview/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Breathing Room</h2>
+          <p>呼吸节奏练习页面。</p>
+          <a href="breathing-room/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>CSV Analyzer</h2>
+          <p>上传 CSV，筛选、排序、统计并导出结果。</p>
+          <a href="csv-analyzer/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Pomodoro Timer</h2>
+          <p>可配置工作、短休息、长休息循环的番茄钟。</p>
+          <a href="pomodoro-timer/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Whack a Mole</h2>
+          <p>打地鼠小游戏，包含计分、倒计时和命中反馈。</p>
+          <a href="whack-a-mole/">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Rotating Box</h2>
+          <p>旋转方框内小球重力运动 Canvas 模拟。</p>
+          <a href="rotating-box-gravity.html">打开</a>
+        </article>
+
+        <article class="app-card compact" data-category="misc" data-keywords="">
+          <h2>Panda Cyclist</h2>
+          <p>可直接查看的骑车熊猫 SVG 插画。</p>
+          <a href="panda-cyclist.svg">打开</a>
+        </article>
+      </section>
+      <p class="empty-state" id="empty-state" hidden>没有匹配的应用，换个关键词或分类试试。</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

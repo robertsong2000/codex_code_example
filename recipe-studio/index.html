@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a href="../">← 返回</a>
+        <h1>Recipe Studio</h1>
+        <p>输入现有食材和可用时间，生成适合今天的菜谱卡片。</p>
+      </header>
+
+      <section class="tool">
+        <aside class="filters">
+          <label>
+            食材关键词
+            <input id="ingredient" placeholder="鸡蛋 / 牛肉 / 番茄" />
+          </label>
+          <label>
+            最多耗时
+            <input id="minutes" type="range" min="10" max="90" value="45" />
+            <span id="minute-label">45 分钟</span>
+          </label>
+          <label>
+            风格
+            <select id="style">
+              <option value="all">全部</option>
+              <option value="quick">快手</option>
+              <option value="comfort">家常</option>
+              <option value="fresh">清爽</option>
+            </select>
+          </label>
+        </aside>
+        <section class="recipes" id="recipes"></section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

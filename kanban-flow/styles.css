@@ -1,0 +1,424 @@
+:root {
+  --ink: #222222;
+  --muted: #6f6a62;
+  --bg: #f0eadf;
+  --paper: #fffdf7;
+  --line: #2b2925;
+  --high: #c84235;
+  --medium: #2f6f9f;
+  --low: #537a45;
+  --shadow: 5px 5px 0 #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Gill Sans", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(34, 34, 34, 0.08) 25%, transparent 25%) 0 0 / 22px 22px,
+    var(--bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  width: min(1260px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+  gap: 24px;
+  align-items: end;
+  padding-bottom: 24px;
+  border-bottom: 3px solid var(--line);
+}
+
+.back {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+h1 {
+  margin: 18px 0 8px;
+  font-size: clamp(44px, 7vw, 84px);
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.quick-add,
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.quick-add {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+input,
+select,
+button {
+  min-height: 42px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 0 12px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.quick-add button {
+  background: var(--ink);
+  color: white;
+}
+
+.toolbar {
+  justify-content: space-between;
+  margin: 22px 0;
+}
+
+.toolbar input {
+  width: min(100%, 360px);
+}
+
+.segments {
+  display: flex;
+  gap: 8px;
+}
+
+.segments button.active {
+  background: #222222;
+  color: white;
+}
+
+.view-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 18px;
+  overflow-x: auto;
+}
+
+.view-tabs button {
+  min-width: 108px;
+  background: var(--paper);
+}
+
+.view-tabs button.active {
+  background: var(--medium);
+  color: white;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.column {
+  min-height: 540px;
+  background: rgba(255, 253, 247, 0.82);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.column.drag-over {
+  outline: 4px solid #2f6f9f;
+  outline-offset: 2px;
+}
+
+.column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.column h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.count {
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  min-width: 34px;
+  min-height: 34px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: white;
+}
+
+.cards {
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+  cursor: grab;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.card.dragging {
+  opacity: 0.45;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pill {
+  border-radius: 8px;
+  color: white;
+  padding: 4px 7px;
+  font-weight: 700;
+}
+
+.pill.high {
+  background: var(--high);
+}
+
+.pill.medium {
+  background: var(--medium);
+}
+
+.pill.low {
+  background: var(--low);
+}
+
+.empty {
+  border: 2px dashed #b9b0a2;
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.label {
+  margin: 0 0 6px;
+  color: var(--medium);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.view-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.view-head h2 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 0;
+}
+
+.view-head span {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.timeline-date {
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font-weight: 700;
+}
+
+.timeline-copy h3,
+.report-card h3,
+.setting-card h3 {
+  margin: 0 0 10px;
+}
+
+.timeline-copy p {
+  font-size: 14px;
+}
+
+.report-grid,
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.report-card,
+.setting-card {
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.report-card.wide {
+  grid-column: 1 / -1;
+}
+
+.report-bars {
+  display: grid;
+  gap: 12px;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 104px 1fr 42px;
+  gap: 10px;
+  align-items: center;
+}
+
+.metric-track {
+  height: 14px;
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.metric-fill {
+  display: block;
+  height: 100%;
+  background: var(--medium);
+}
+
+.owner-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.owner-tile {
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 14px;
+}
+
+.owner-tile strong {
+  display: block;
+  font-size: 26px;
+  margin-top: 8px;
+}
+
+.setting-card {
+  display: grid;
+  gap: 12px;
+}
+
+.setting-card label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.setting-card button {
+  width: fit-content;
+  background: var(--ink);
+  color: white;
+}
+
+.danger-zone button {
+  background: var(--high);
+}
+
+@media (max-width: 920px) {
+  .header,
+  .board,
+  .report-grid,
+  .settings-grid,
+  .owner-grid,
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-add,
+  .toolbar,
+  .view-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .segments {
+    flex-wrap: wrap;
+  }
+}

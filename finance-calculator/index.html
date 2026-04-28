@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <a href="../">← 返回</a>
+        <h1>Finance Calculator</h1>
+        <p>输入每月收入、固定支出和目标参数，实时模拟现金流、储蓄率与年度结余。</p>
+      </header>
+
+      <section class="grid">
+        <form class="panel inputs" id="finance-form">
+          <label>
+            月收入
+            <input id="income" type="number" min="0" value="28000" />
+          </label>
+          <label>
+            房租 / 房贷
+            <input id="housing" type="number" min="0" value="8200" />
+          </label>
+          <label>
+            餐饮交通
+            <input id="living" type="number" min="0" value="4600" />
+          </label>
+          <label>
+            学习娱乐
+            <input id="lifestyle" type="number" min="0" value="2600" />
+          </label>
+          <label>
+            年化收益率
+            <input id="yield" type="number" min="0" max="30" step="0.1" value="4.5" />
+          </label>
+          <label>
+            模拟年限
+            <input id="years" type="number" min="1" max="30" value="5" />
+          </label>
+        </form>
+
+        <section class="panel summary">
+          <p class="label">月度结余</p>
+          <strong id="monthly-surplus">¥0</strong>
+          <div class="summary-row">
+            <span>储蓄率</span>
+            <b id="saving-rate">0%</b>
+          </div>
+          <div class="summary-row">
+            <span>年度结余</span>
+            <b id="annual-surplus">¥0</b>
+          </div>
+          <div class="summary-row">
+            <span>预测资产</span>
+            <b id="future-value">¥0</b>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <p class="label">Budget Mix</p>
+              <h2>支出结构</h2>
+            </div>
+          </div>
+          <div class="donut" id="donut"></div>
+          <div class="legend" id="legend"></div>
+        </section>
+
+        <section class="panel projection">
+          <div class="panel-head">
+            <div>
+              <p class="label">Projection</p>
+              <h2>年度预测</h2>
+            </div>
+          </div>
+          <div class="bars" id="projection"></div>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

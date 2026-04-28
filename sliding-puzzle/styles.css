@@ -1,0 +1,124 @@
+:root {
+  --ink: #211d1b;
+  --muted: #706763;
+  --bg: #eee2d1;
+  --tile: #fff8ed;
+  --line: #211d1b;
+  --accent: #be5b3f;
+  --blue: #315f86;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Impact, "Arial Narrow", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 24% 18%, rgba(190, 91, 63, 0.16), transparent 28%),
+    var(--bg);
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(760px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 34px 0 48px;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: "Avenir Next", sans-serif;
+}
+
+header {
+  min-height: 210px;
+  display: grid;
+  align-content: end;
+}
+
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(52px, 12vw, 112px);
+  line-height: 0.82;
+  letter-spacing: 0;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Avenir Next", sans-serif;
+  line-height: 1.6;
+}
+
+.panel {
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 14px;
+  box-shadow: 9px 9px 0 var(--blue);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-family: "Avenir Next", sans-serif;
+}
+
+.meta span,
+.meta button {
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 12px;
+  background: var(--tile);
+}
+
+.meta button {
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tile {
+  aspect-ratio: 1;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  background: var(--tile);
+  color: var(--ink);
+  font-size: clamp(46px, 11vw, 96px);
+  cursor: pointer;
+  box-shadow: inset 0 -10px 0 rgba(33, 29, 27, 0.08);
+}
+
+.tile.empty {
+  visibility: hidden;
+}
+
+.tile.movable {
+  background: #dce9f4;
+}
+
+@media (max-width: 560px) {
+  .meta {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sliding Puzzle</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a href="../">← 返回</a>
+        <h1>Sliding Puzzle</h1>
+        <p>移动数字块，把 1 到 8 排回正确顺序。</p>
+      </header>
+
+      <section class="panel">
+        <div class="meta">
+          <span>移动 <b id="moves">0</b></span>
+          <span id="status">进行中</span>
+          <button id="shuffle">打乱</button>
+        </div>
+        <div class="board" id="board"></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

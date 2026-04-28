@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reaction Test</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a href="../">← 返回</a>
+        <h1>Reaction Test</h1>
+        <p>点击开始，等待屏幕变绿后立刻点击。太早点击会重来。</p>
+      </header>
+
+      <section class="arena waiting" id="arena">
+        <p id="state">点击开始</p>
+        <strong id="result">-- ms</strong>
+      </section>
+
+      <section class="stats">
+        <button id="start">开始测试</button>
+        <span>最近 <b id="last">--</b></span>
+        <span>最佳 <b id="best">--</b></span>
+        <span>次数 <b id="count">0</b></span>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

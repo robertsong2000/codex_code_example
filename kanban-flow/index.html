@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Flow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <a href="../" class="back">← 返回</a>
+          <h1>Kanban Flow</h1>
+          <p>轻量任务工作台，拖拽调整状态，时间线、报告和偏好设置共用同一份任务数据。</p>
+        </div>
+        <form id="quick-add" class="quick-add">
+          <input id="task-title" required maxlength="48" placeholder="新任务标题" />
+          <select id="task-priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+          <button>添加</button>
+        </form>
+      </header>
+
+      <section class="toolbar">
+        <input id="search" type="search" placeholder="搜索任务" />
+        <div class="segments" aria-label="优先级筛选">
+          <button class="active" data-filter="all">全部</button>
+          <button data-filter="high">高</button>
+          <button data-filter="medium">中</button>
+          <button data-filter="low">低</button>
+        </div>
+      </section>
+
+      <nav class="view-tabs" aria-label="Kanban 页面">
+        <button class="active" data-view="board">Board</button>
+        <button data-view="timeline">Timeline</button>
+        <button data-view="reports">Reports</button>
+        <button data-view="settings">Settings</button>
+      </nav>
+
+      <section class="view active" id="view-board">
+        <section class="board" id="board"></section>
+      </section>
+
+      <section class="view" id="view-timeline">
+        <div class="view-head">
+          <div>
+            <p class="label">Timeline</p>
+            <h2>本周交付节奏</h2>
+          </div>
+          <span id="timeline-count">0 项任务</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="view-head">
+          <div>
+            <p class="label">Reports</p>
+            <h2>任务健康度</h2>
+          </div>
+          <span id="report-summary">0% 完成</span>
+        </div>
+        <div class="report-grid">
+          <section class="report-card">
+            <h3>状态分布</h3>
+            <div class="report-bars" id="status-report"></div>
+          </section>
+          <section class="report-card">
+            <h3>优先级压力</h3>
+            <div class="report-bars" id="priority-report"></div>
+          </section>
+          <section class="report-card wide">
+            <h3>Owner 工作量</h3>
+            <div class="owner-grid" id="owner-report"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="view-head">
+          <div>
+            <p class="label">Settings</p>
+            <h2>看板偏好</h2>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <section class="setting-card">
+            <h3>工作区</h3>
+            <label>
+              工作区名称
+              <input id="workspace-name" value="Product Sprint" />
+            </label>
+            <label>
+              默认负责人
+              <input id="default-owner" value="New" />
+            </label>
+            <button id="save-settings">保存设置</button>
+          </section>
+          <section class="setting-card danger-zone">
+            <h3>数据</h3>
+            <p>任务存储在浏览器 localStorage 中，可随时恢复到示例数据。</p>
+            <button id="reset-data">恢复示例任务</button>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

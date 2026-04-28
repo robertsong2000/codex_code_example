@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Habit Rings</title>
+  <style>
+    :root{--ink:#17211c;--muted:#65716a;--bg:#eef4ef;--line:#d3ded7;--green:#2d7d57;--blue:#315f91;--gold:#bd872f}
+    *{box-sizing:border-box} body{margin:0;font-family:Optima,"Avenir Next",sans-serif;color:var(--ink);background:var(--bg)}
+    main{width:min(1100px,calc(100% - 30px));margin:auto;padding:34px 0 50px} a{color:var(--muted);text-decoration:none} header{min-height:210px;display:grid;align-content:end}
+    h1{font-size:clamp(54px,10vw,112px);line-height:.86;margin:16px 0 10px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:18px}
+    .ring{width:180px;aspect-ratio:1;border-radius:50%;margin:18px auto;background:conic-gradient(var(--c) calc(var(--p)*1%),#e3e9e5 0);display:grid;place-items:center}.ring span{background:white;border-radius:50%;width:120px;aspect-ratio:1;display:grid;place-items:center;font-size:32px;font-weight:800}
+    input{width:100%} button{font:inherit;border:0;border-radius:8px;background:var(--ink);color:white;min-height:42px;padding:0 14px;cursor:pointer}@media(max-width:860px){.cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body><main><header><a href="../">← 返回</a><h1>Habit Rings</h1><p>用三个进度环跟踪喝水、阅读和运动习惯。</p></header><section class="cards" id="cards"></section></main>
+<script>
+  const habits=[['喝水',72,'#2d7d57'],['阅读',46,'#315f91'],['运动',28,'#bd872f']];
+  function render(){cards.innerHTML=habits.map((h,i)=>`<article class="card"><h2>${h[0]}</h2><div class="ring" style="--p:${h[1]};--c:${h[2]}"><span>${h[1]}%</span></div><input type="range" min="0" max="100" value="${h[1]}" data-i="${i}"></article>`).join('');document.querySelectorAll('input').forEach(r=>r.oninput=()=>{habits[r.dataset.i][1]=r.value;render()})} render();
+</script></body></html>

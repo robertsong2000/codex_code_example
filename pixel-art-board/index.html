@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Pixel Art Board</title>
+  <style>
+    :root{--ink:#1b1b1b;--bg:#f4e7ce;--line:#1b1b1b}*{box-sizing:border-box}body{margin:0;font-family:"Courier New",monospace;background:var(--bg);color:var(--ink)}
+    main{width:min(900px,calc(100% - 28px));margin:auto;padding:32px 0 48px}a{color:#6a625a;text-decoration:none}header{min-height:190px;display:grid;align-content:end}h1{font-size:clamp(48px,9vw,96px);line-height:.9;margin:16px 0 10px}
+    .tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.tools>*{height:42px;border:2px solid var(--line);border-radius:8px;background:white;padding:0 12px}
+    .board{display:grid;grid-template-columns:repeat(16,1fr);border:3px solid var(--line);background:white}.cell{aspect-ratio:1;border:1px solid #ddd;cursor:pointer}
+  </style>
+</head>
+<body><main><header><a href="../">← 返回</a><h1>Pixel Art Board</h1><p>一个 16x16 像素画板，选择颜色后点击格子绘制。</p></header><div class="tools"><input id="color" type="color" value="#2f6f9f"><button id="clear">清空</button></div><section class="board" id="board"></section></main>
+<script>
+  const cells=Array.from({length:256},()=> '#ffffff'); function draw(){board.innerHTML=cells.map((c,i)=>`<div class="cell" data-i="${i}" style="background:${c}"></div>`).join('')} board.onclick=e=>{const cell=e.target.closest('.cell');if(cell){cells[cell.dataset.i]=color.value;draw()}}; clear.onclick=()=>{cells.fill('#ffffff');draw()}; draw();
+</script></body></html>

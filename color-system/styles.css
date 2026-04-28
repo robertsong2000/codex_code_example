@@ -1,0 +1,168 @@
+:root {
+  --ink: #101418;
+  --muted: #66717b;
+  --bg: #eef1f4;
+  --panel: #ffffff;
+  --line: #d7dde3;
+  --brand: #2f6f9f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Baskerville", "Avenir Next", serif;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgba(16, 20, 24, 0.045) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(1160px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 34px 0 50px;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+header {
+  min-height: 230px;
+  display: grid;
+  align-content: end;
+}
+
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(54px, 10vw, 116px);
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+
+header p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 18px;
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.panel,
+.sample-card,
+.swatch {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  align-self: start;
+  padding: 18px;
+}
+
+label {
+  display: grid;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+input[type="color"] {
+  width: 100%;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: white;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.preview {
+  display: grid;
+  gap: 16px;
+}
+
+.sample-card {
+  min-height: 320px;
+  padding: 28px;
+  display: grid;
+  align-content: center;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand), white 82%), white);
+}
+
+.sample-card p {
+  color: var(--brand);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.sample-card h2 {
+  max-width: 520px;
+  margin: 0 0 26px;
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 0.9;
+}
+
+.sample-card button {
+  width: fit-content;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.swatch {
+  overflow: hidden;
+}
+
+.swatch-color {
+  height: 120px;
+}
+
+.swatch button {
+  width: 100%;
+  border-radius: 0;
+  background: white;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 880px) {
+  .studio,
+  .swatches {
+    grid-template-columns: 1fr;
+  }
+}

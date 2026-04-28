@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="rail">
+        <a class="back" href="../">← 返回</a>
+        <h1>Dashboard Lab</h1>
+        <p>渠道、收入、转化和活动健康度的运营视图。</p>
+        <nav>
+          <button class="nav-item active" data-range="7">7 天</button>
+          <button class="nav-item" data-range="14">14 天</button>
+          <button class="nav-item" data-range="30">30 天</button>
+        </nav>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="label">实时概览</p>
+            <h2>增长监控台</h2>
+          </div>
+          <div class="controls">
+            <select id="segment">
+              <option value="all">全部渠道</option>
+              <option value="organic">自然流量</option>
+              <option value="paid">付费投放</option>
+              <option value="partner">合作伙伴</option>
+            </select>
+            <button id="refresh">刷新数据</button>
+          </div>
+        </header>
+
+        <section class="kpis" id="kpis"></section>
+
+        <section class="main-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head">
+              <div>
+                <p class="label">Revenue</p>
+                <h3>收入趋势</h3>
+              </div>
+              <span id="range-label">最近 7 天</span>
+            </div>
+            <div class="chart" id="trend-chart" aria-label="收入趋势图"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="label">Channels</p>
+                <h3>渠道贡献</h3>
+              </div>
+            </div>
+            <div id="channels" class="channels"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="label">Campaigns</p>
+              <h3>活动列表</h3>
+            </div>
+            <input id="campaign-search" type="search" placeholder="搜索活动" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>活动</th>
+                  <th>渠道</th>
+                  <th>花费</th>
+                  <th>转化</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="campaigns"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a href="../">← 返回</a>
+        <h1>Color System</h1>
+        <p>选择一个基础色，生成界面可用的色阶、按钮状态和对比预览。</p>
+      </header>
+
+      <section class="studio">
+        <aside class="panel">
+          <label>
+            基础色
+            <input id="base-color" type="color" value="#2f6f9f" />
+          </label>
+          <label>
+            色相偏移
+            <input id="hue-shift" type="range" min="-40" max="40" value="0" />
+            <span id="shift-label">0°</span>
+          </label>
+          <button id="randomize">随机方案</button>
+        </aside>
+
+        <section class="preview">
+          <div class="sample-card" id="sample-card">
+            <p>Product UI</p>
+            <h2>Launch Control</h2>
+            <button>Primary Action</button>
+          </div>
+          <div class="swatches" id="swatches"></div>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

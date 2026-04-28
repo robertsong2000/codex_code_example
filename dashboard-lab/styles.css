@@ -1,0 +1,295 @@
+:root {
+  --bg: #f7f8f4;
+  --ink: #20252b;
+  --muted: #69717b;
+  --line: #d9ded5;
+  --panel: #ffffff;
+  --blue: #2f67a2;
+  --teal: #208276;
+  --red: #b04745;
+  --amber: #b7791f;
+  --green: #34784d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.rail {
+  padding: 28px 22px;
+  background: #20252b;
+  color: #f7f8f4;
+  border-right: 1px solid #11161a;
+}
+
+.back {
+  color: #b7c6d7;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.rail h1 {
+  margin: 44px 0 16px;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.rail p {
+  margin: 0 0 32px;
+  color: #bfc7cf;
+  line-height: 1.6;
+}
+
+.rail nav {
+  display: grid;
+  gap: 10px;
+}
+
+.nav-item {
+  border: 1px solid #4b5560;
+  background: transparent;
+  color: #eef3f8;
+  padding: 12px 14px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  background: #eef3f8;
+  color: var(--ink);
+}
+
+.workspace {
+  padding: 26px;
+  overflow: hidden;
+}
+
+.topbar,
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 34px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+select,
+input,
+#refresh {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 0 12px;
+}
+
+#refresh {
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0 12px;
+}
+
+.kpi,
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.kpi {
+  padding: 18px;
+}
+
+.kpi strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 30px;
+}
+
+.kpi span {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.8fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.chart {
+  height: 285px;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding-top: 26px;
+}
+
+.bar {
+  flex: 1;
+  min-width: 14px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#2f67a2, #208276);
+  position: relative;
+}
+
+.bar::after {
+  content: attr(data-value);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.channels {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.meter {
+  height: 10px;
+  border-radius: 8px;
+  background: #e8ece6;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status.good {
+  color: var(--green);
+  background: #e7f3eb;
+}
+
+.status.watch {
+  color: var(--amber);
+  background: #fff4d8;
+}
+
+.status.risk {
+  color: var(--red);
+  background: #f8e3e1;
+}
+
+@media (max-width: 960px) {
+  .layout,
+  .main-grid,
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    border-right: 0;
+  }
+
+  .topbar,
+  .panel-head,
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
